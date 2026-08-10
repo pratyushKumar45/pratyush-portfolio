@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pratyush Kumar Dwivedi | AI Engineer</title>
+
+    <meta
+        name="description"
+        content="Pratyush Kumar Dwivedi - AI Engineer, Generative AI and LLM Developer Portfolio"
+    >
+
+    <style>
+
+        @import url(
+            'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap'
+        );
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            color: #f5f7fb;
+            background: #05070d;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(60, 220, 255, 0.14),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(130, 80, 255, 0.14),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 50% 85%,
+                    rgba(30, 100, 255, 0.09),
+                    transparent 35%
+                );
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.28;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 65px 65px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: fixed;
+            z-index: 100;
+
+            top: 15px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: min(1180px, 92%);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 13px 16px;
+
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 18px;
+
+            background: rgba(5,7,13,0.78);
+
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            font-family: "Space Grotesk";
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #68e9ff;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 24px;
+
+            color: #9ba7b8;
+
+            font-size: 12px;
+        }
+
+        .navlinks a {
+            transition: 0.25s;
+        }
+
+        .navlinks a:hover {
+            color: #68e9ff;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            padding: 12px 15px;
+
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 11px;
+
+            background: #0c111a;
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            transition: 0.25s;
+
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+
+            border-color: rgba(104,233,255,0.55);
+
+            box-shadow:
+                0 14px 35px rgba(0,0,0,0.4);
+        }
+
+        .primary {
+            color: #031018;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #efffff,
+                    #68e9ff
+                );
+
+            border: 0;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            padding: 135px 0 80px;
+
+            display: grid;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.08fr 0.92fr;
+
+            gap: 60px;
+
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 12px;
+
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 999px;
+
+            color: #d8e0eb;
+
+            background: rgba(255,255,255,0.035);
+
+            font-size: 10px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #5cffad;
+
+            box-shadow:
+                0 0 15px #5cffad;
+        }
+
+        h1 {
+            margin: 21px 0;
+
+            font-family: "Space Grotesk";
+
+            font-size:
+                clamp(52px, 7vw, 92px);
+
+            line-height: 0.9;
+
+            letter-spacing: -5px;
+        }
+
+        .gradient {
+            background:
+                linear-gradient(
+                    100deg,
+                    #ffffff,
+                    #68e9ff,
+                    #9e7cff
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero-copy {
+            max-width: 650px;
+
+            color: #98a4b4;
+
+            font-size: 15px;
+
+            line-height: 1.85;
+        }
+
+        .actions {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 9px;
+
+            margin-top: 26px;
+        }
+
+        .meta {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 18px;
+
+            margin-top: 18px;
+
+            color: #748194;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           QUICK CONTACT
+        ========================= */
+
+        .quick-contact {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .quick-contact a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 10px 13px;
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.035);
+
+            color: #9ca8b8;
+
+            font-size: 11px;
+
+            transition: 0.25s;
+        }
+
+        .quick-contact a:hover {
+            color: #68e9ff;
+
+            border-color:
+                rgba(104,233,255,0.35);
+
+            transform:
+                translateY(-2px);
+        }
+
+        .quick-contact span {
+            color: #dce4ee;
+        }
+
+
+        /* =========================
+           HERO IMAGE
+        ========================= */
+
+        .hero-art {
+            position: relative;
+
+            min-height: 550px;
+
+            display: grid;
+
+            place-items: center;
+        }
+
+        .glow {
+            position: absolute;
+
+            width: 430px;
+            height: 430px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(75,220,255,0.2),
+                    rgba(130,80,255,0.08),
+                    transparent 68%
+                );
+        }
+
+        .car {
+            position: relative;
+
+            width: min(550px,100%);
+
+            height: 500px;
+
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255,255,255,0.1);
+
+            border-radius: 28px;
+
+            transform: rotate(2deg);
+
+            box-shadow:
+                0 45px 110px rgba(0,0,0,0.65);
+        }
+
+        .car img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            filter:
+                brightness(0.62)
+                saturate(1.1);
+        }
+
+        .car-info {
+            position: absolute;
+
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+
+            padding: 15px;
+
+            border:
+                1px solid rgba(255,255,255,0.12);
+
+            border-radius: 13px;
+
+            background:
+                rgba(0,0,0,0.48);
+
+            backdrop-filter: blur(14px);
+        }
+
+        .car-info strong {
+            display: block;
+
+            font-family: "Space Grotesk";
+
+            font-size: 21px;
+        }
+
+        .car-info span {
+            color: #68e9ff;
+
+            font-size: 9px;
+
+            letter-spacing: 0.13em;
+        }
+
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        section {
+            padding: 105px 0;
+        }
+
+        .section-head {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 35px;
+
+            margin-bottom: 34px;
+        }
+
+        .kicker {
+            margin-bottom: 9px;
+
+            color: #68e9ff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.2em;
+        }
+
+        h2 {
+            font-family: "Space Grotesk";
+
+            font-size:
+                clamp(35px,5vw,60px);
+
+            line-height: 1;
+
+            letter-spacing: -3px;
+        }
+
+        .section-head > p {
+            max-width: 500px;
+
+            color: #98a4b4;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           GLASS CARDS
+        ========================= */
+
+        .glass {
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(14,19,29,0.82),
+                    rgba(7,10,16,0.70)
+                );
+
+            backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 20px 70px rgba(0,0,0,0.18);
+        }
+
+        .two {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+        .card {
+            padding: 29px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+        }
+
+        .card p {
+            margin-top: 12px;
+
+            color: #98a4b4;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 18px;
+        }
+
+        .skills-label {
+            width: 100%;
+
+            margin-top: 8px;
+
+            margin-bottom: 2px;
+
+            color: #68e9ff;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.16em;
+
+            text-transform: uppercase;
+        }
+
+        .secondary-label {
+            margin-top: 18px;
+
+            color: #7c8798;
+        }
+
+        .skill {
+            padding: 8px 10px;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 999px;
+
+            background: #090d14;
+
+            color: #cbd4df;
+
+            font-size: 10px;
+        }
+
+        .skill.ai {
+            color: #061017;
+
+            font-weight: 800;
+
+            border-color: transparent;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #eaffff,
+                    #68e9ff,
+                    #9e7cff
+                );
+
+            box-shadow:
+                0 0 22px
+                rgba(104,233,255,0.13);
+        }
+
+        .skill.ai::before {
+            content: "AI · ";
+
+            font-size: 8px;
+        }
+
+        .skill.secondary {
+            color: #9da9b9;
+
+            background: #080c13;
+        }
+
+
+        /* =========================
+           PLATFORMS
+        ========================= */
+
+        .platforms {
+            display: grid;
+
+            grid-template-columns:
+                repeat(9,1fr);
+
+            gap: 11px;
+        }
+
+        .platform {
+            padding: 20px 10px;
+
+            text-align: center;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 16px;
+
+            background:
+                rgba(12,16,24,0.7);
+
+            transition: 0.25s;
+        }
+
+        .platform:hover {
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(104,233,255,0.4);
+        }
+
+        .icon {
+            width: 45px;
+            height: 45px;
+
+            margin: 0 auto 11px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 12px;
+
+            background: #101722;
+
+            color: #dce7f4;
+
+            font-family: "Space Grotesk";
+
+            font-size: 15px;
+
+            font-weight: 700;
+        }
+
+        .platform h4 {
+            font-size: 11px;
+        }
+
+        .platform p {
+            margin-top: 5px;
+
+            color: #718094;
+
+            font-size: 9px;
+        }
+
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap: 18px;
+        }
+
+        .project {
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform:
+                translateY(-7px);
+        }
+
+        .project-img {
+            height: 230px;
+
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.5s;
+        }
+
+        .project:hover .project-img img {
+            transform:
+                scale(1.06);
+        }
+
+        .project-body {
+            padding: 23px;
+        }
+
+        .project-body h3 {
+            font-size: 19px;
+        }
+
+        .project-body p {
+            margin: 10px 0 15px;
+
+            color: #98a4b4;
+
+            font-size: 12px;
+
+            line-height: 1.75;
+        }
+
+        .tags {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            margin-bottom: 15px;
+        }
+
+        .tags span {
+            padding: 6px 8px;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 7px;
+
+            color: #aeb8c6;
+
+            font-size: 9px;
+        }
+
+
+        /* =========================
+           EXPERIENCE
+        ========================= */
+
+        .timeline {
+            margin-left: 8px;
+
+            padding-left: 30px;
+
+            border-left:
+                1px solid rgba(255,255,255,0.1);
+        }
+
+        .item {
+            position: relative;
+
+            padding-bottom: 35px;
+        }
+
+        .item::before {
+            content: "";
+
+            position: absolute;
+
+            left: -36px;
+            top: 3px;
+
+            width: 10px;
+            height: 10px;
+
+            border-radius: 50%;
+
+            background: #68e9ff;
+
+            box-shadow:
+                0 0 17px
+                rgba(104,233,255,0.7);
+        }
+
+        .item h3 {
+            font-size: 18px;
+        }
+
+        .date {
+            margin: 7px 0;
+
+            color: #68e9ff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+        .item p {
+            max-width: 800px;
+
+            color: #98a4b4;
+
+            font-size: 12px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =========================
+           CARS / BIKES
+        ========================= */
+
+        .machine-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+        .machine {
+            position: relative;
+
+            height: 390px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            transition: 0.35s;
+        }
+
+        .machine:hover {
+            transform:
+                translateY(-8px)
+                scale(1.01);
+
+            border-color:
+                rgba(104,233,255,0.4);
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.45);
+        }
+
+        .machine img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            filter: brightness(0.5);
+
+            transition: 0.5s;
+        }
+
+        .machine:hover img {
+            transform:
+                scale(1.06);
+        }
+
+        .machine-content {
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            padding: 28px;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    rgba(0,0,0,0.92)
+                );
+        }
+
+        .machine-content h3 {
+            font-family: "Space Grotesk";
+
+            font-size: 28px;
+        }
+
+        .machine-content p {
+            margin-top: 6px;
+
+            color: #b4bfce;
+
+            font-size: 12px;
+        }
+
+        .click-hint {
+            display: inline-block;
+
+            margin-top: 12px;
+
+            padding: 7px 10px;
+
+            border:
+                1px solid rgba(104,233,255,0.25);
+
+            border-radius: 999px;
+
+            color: #68e9ff;
+
+            background:
+                rgba(104,233,255,0.06);
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.1em;
+        }
+
+
+        /* =========================
+           FUTURE PROJECT MODAL
+        ========================= */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 500;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+            background:
+                rgba(2,4,8,0.80);
+
+            backdrop-filter:
+                blur(18px);
+        }
+
+        .modal.active {
+            display: flex;
+
+            animation:
+                modalFade 0.25s ease;
+        }
+
+        @keyframes modalFade {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+        .modal-box {
+            position: relative;
+
+            width: min(1050px,100%);
+
+            max-height: 88vh;
+
+            overflow: auto;
+
+            padding: 34px;
+
+            border:
+                1px solid rgba(104,233,255,0.20);
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0c111b,
+                    #05080e
+                );
+
+            box-shadow:
+                0 40px 130px rgba(0,0,0,0.75);
+
+            animation:
+                modalUp 0.35s ease;
+        }
+
+        @keyframes modalUp {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(30px)
+                    scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+        }
+
+        .close-modal {
+            position: absolute;
+
+            top: 18px;
+            right: 18px;
+
+            width: 38px;
+            height: 38px;
+
+            display: grid;
+
+            place-items: center;
+
+            border:
+                1px solid rgba(255,255,255,0.1);
+
+            border-radius: 50%;
+
+            background: #0b111a;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+        .close-modal:hover {
+            background: #68e9ff;
+
+            color: #041018;
+        }
+
+        .modal-title {
+            padding-right: 50px;
+        }
+
+        .modal-title h2 {
+            font-size:
+                clamp(34px,5vw,58px);
+        }
+
+        .modal-title p {
+            max-width: 700px;
+
+            margin-top: 15px;
+
+            color: #98a4b4;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+        .future-projects {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap: 15px;
+
+            margin-top: 28px;
+        }
+
+        .future-card {
+            position: relative;
+
+            padding: 23px;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.025);
+
+            transition: 0.3s;
+        }
+
+        .future-card:hover {
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(104,233,255,0.35);
+
+            background:
+                rgba(104,233,255,0.045);
+        }
+
+        .future-number {
+            color: #68e9ff;
+
+            font-family: "Space Grotesk";
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.15em;
+        }
+
+        .future-card h3 {
+            margin-top: 10px;
+
+            font-family: "Space Grotesk";
+
+            font-size: 20px;
+        }
+
+        .future-card p {
+            margin-top: 10px;
+
+            color: #8f9bad;
+
+            font-size: 11px;
+
+            line-height: 1.75;
+        }
+
+        .future-tags {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            margin-top: 14px;
+        }
+
+        .future-tags span {
+            padding: 6px 8px;
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            border-radius: 6px;
+
+            color: #aab4c2;
+
+            font-size: 8px;
+        }
+
+        .future-status {
+            position: absolute;
+
+            top: 20px;
+            right: 20px;
+
+            color: #68e9ff;
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.1em;
+        }
+
+        .future-footer {
+            margin-top: 25px;
+
+            padding-top: 18px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.07);
+
+            color: #6f7c8f;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            padding: 52px;
+
+            text-align: center;
+        }
+
+        .contact > p {
+            max-width: 650px;
+
+            margin: 14px auto 25px;
+
+            color: #98a4b4;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+        .contact .actions {
+            justify-content: center;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 30px 0;
+
+            border-top:
+                1px solid rgba(255,255,255,0.09);
+
+            color: #6e7a8c;
+
+            font-size: 10px;
+        }
+
+        .footer {
+            display: flex;
+
+            justify-content: space-between;
+        }
+
+
+        /* =========================
+           REVEAL
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+
+            transform:
+                translateY(22px);
+
+            transition:
+                0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+
+            transform: none;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width:950px) {
+
+            .hero-grid,
+            .two,
+            .projects,
+            .machine-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platforms {
+                grid-template-columns:
+                    repeat(3,1fr);
+            }
+
+            .future-projects {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head {
+                display: block;
+            }
+
+            .section-head > p {
+                margin-top: 13px;
+            }
+
+            .hero-art {
+                min-height: 430px;
+            }
+
+            .car {
+                height: 430px;
+            }
+        }
+
+
+        @media(max-width:650px) {
+
+            .navlinks {
+                display: none;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 52px;
+
+                letter-spacing: -3px;
+            }
+
+            .platforms {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .car {
+                height: 390px;
+            }
+
+            .contact {
+                padding: 32px 18px;
+            }
+
+            .modal {
+                padding: 12px;
+            }
+
+            .modal-box {
+                padding: 25px 18px;
+            }
+
+            .footer {
+                flex-direction: column;
+
+                gap: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav>
+
+    <a class="logo" href="#home">
+        PRATYUSH<span>.</span>
+    </a>
+
+    <div class="navlinks">
+
+        <a href="#about">About</a>
+
+        <a href="#platforms">Platforms</a>
+
+        <a href="#skills">Skills</a>
+
+        <a href="#projects">Projects</a>
+
+        <a href="#experience">Experience</a>
+
+        <a href="#contact">Contact</a>
+
+    </div>
+
+    <a class="btn" href="#contact">
+        Let's talk ↗
+    </a>
+
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-grid">
+
+
+        <div class="reveal">
+
+            <div class="badge">
+
+                <span class="dot"></span>
+
+                Available for AI / ML opportunities
+
+            </div>
+
+
+            <h1>
+
+                Building
+
+                <span class="gradient">
+                    intelligent
+                </span>
+
+                things.
+
+            </h1>
+
+
+            <p class="hero-copy">
+
+                I'm Pratyush Kumar Dwivedi —
+                a Computer Science graduate focused
+                on Artificial Intelligence, Generative AI,
+                LLM applications, RAG and intelligent
+                automation.
+
+            </p>
+
+
+            <!-- MAIN CONTACT BUTTONS -->
+
+            <div class="actions">
+
+
+                <!-- EMAIL -->
+
+                <a
+                    class="btn primary"
+                    href="mailto:dpratyush657@gmail.com"
+                >
+                    ✉ Email Me
+                </a>
+
+
+                <!-- PHONE -->
+
+                <a
+                    class="btn"
+                    href="tel:+919044382093"
+                >
+                    ☎ Call Me
+                </a>
+
+
+                <!-- RESUME -->
+
+                <a
+                    class="btn"
+                    href="./resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    📄 View Resume
+                </a>
+
+
+                <!-- GITHUB -->
+
+                <a
+                    class="btn"
+                    href="https://github.com/pratyushKumar45"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    ⌘ GitHub
+                </a>
+
+
+                <!-- LINKEDIN -->
+
+                <a
+                    class="btn"
+                    href="https://www.linkedin.com/in/pratyush-kumar-dwivedi-b88610237/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    in LinkedIn
+                </a>
+
+
+            </div>
+
+
+            <!-- VISIBLE CONTACT INFORMATION -->
+
+            <div class="quick-contact">
+
+                <a href="tel:+919044382093">
+
+                    ☎
+
+                    <span>
+                        +91 90443 82093
+                    </span>
+
+                </a>
+
+
+                <a href="mailto:dpratyush657@gmail.com">
+
+                    ✉
+
+                    <span>
+                        dpratyush657@gmail.com
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <div class="meta">
+
+                <span>
+                    📍 Bangalore, India
+                </span>
+
+                <span>
+                    🎓 B.Tech CSE
+                </span>
+
+                <span>
+                    ⚡ AI / ML
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO IMAGE -->
+
+        <div class="hero-art reveal">
+
+            <div class="glow"></div>
+
+            <div class="car">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=90"
+                    alt="Performance sports car"
+                >
+
+                <div class="car-info">
+
+                    <strong>
+                        AI Engineer / Builder
+                    </strong>
+
+                    <span>
+                        GENERATIVE AI · LLM · RAG · AUTOMATION
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section id="about">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="kicker">
+                    01 / ABOUT ME
+                </div>
+
+                <h2>
+                    Engineering with curiosity.
+                </h2>
+
+            </div>
+
+            <p>
+                I learn technology by building with it —
+                from software fundamentals to modern
+                Generative AI systems.
+            </p>
+
+        </div>
+
+
+        <div class="two">
+
+
+            <div class="glass card reveal">
+
+                <h3>
+                    Who I Am
+                </h3>
+
+                <p>
+
+                    I'm a Computer Science graduate
+                    focused on Artificial Intelligence,
+                    Generative AI and LLM engineering.
+
+                </p>
+
+                <p>
+
+                    I enjoy taking a problem from idea
+                    to architecture, implementation,
+                    debugging and finally a usable product.
+
+                </p>
+
+                <p>
+
+                    My current learning direction includes
+                    RAG systems, AI agents, prompt engineering,
+                    LLM applications and practical automation.
+
+                </p>
+
+            </div>
+
+
+            <div class="glass card reveal">
+
+                <h3>
+                    What I Want To Do
+                </h3>
+
+                <p>
+
+                    I want to build real AI products:
+                    LLM applications, RAG systems,
+                    AI agents, intelligent automation
+                    and production-ready ML solutions.
+
+                </p>
+
+                <p>
+
+                    My goal is to continuously improve
+                    my engineering skills while working
+                    on AI systems that solve practical
+                    problems.
+
+                </p>
+
+                <div class="skills">
+
+                    <span class="skill">
+                        Learn deeply
+                    </span>
+
+                    <span class="skill">
+                        Build products
+                    </span>
+
+                    <span class="skill">
+                        Solve problems
+                    </span>
+
+                    <span class="skill">
+                        Keep improving
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PLATFORMS
+========================================================= -->
+
+<section id="platforms">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="kicker">
+                    02 / PLATFORMS & TOOLS
+                </div>
+
+                <h2>
+                    My toolkit.
+                </h2>
+
+            </div>
+
+            <p>
+
+                Platforms and tools I use for development,
+                AI experimentation, data work and productivity.
+
+            </p>
+
+        </div>
+
+
+        <div class="platforms">
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    AI
+                </div>
+
+                <h4>
+                    Mistral AI
+                </h4>
+
+                <p>
+                    LLM Development
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    C
+                </div>
+
+                <h4>
+                    Claude
+                </h4>
+
+                <p>
+                    AI Assistant
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    G
+                </div>
+
+                <h4>
+                    Google Console
+                </h4>
+
+                <p>
+                    Cloud & APIs
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    &lt;/&gt;
+                </div>
+
+                <h4>
+                    VS Code
+                </h4>
+
+                <p>
+                    Development
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    ⌘
+                </div>
+
+                <h4>
+                    Git
+                </h4>
+
+                <p>
+                    Version Control
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    PM
+                </div>
+
+                <h4>
+                    Postman
+                </h4>
+
+                <p>
+                    API Testing
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    J
+                </div>
+
+                <h4>
+                    Jira
+                </h4>
+
+                <p>
+                    Project Tracking
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    IJ
+                </div>
+
+                <h4>
+                    IntelliJ IDEA
+                </h4>
+
+                <p>
+                    Java IDE
+                </p>
+
+            </div>
+
+
+            <div class="platform reveal">
+
+                <div class="icon">
+                    BI
+                </div>
+
+                <h4>
+                    Power BI
+                </h4>
+
+                <p>
+                    Data Analytics
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SKILLS
+========================================================= -->
+
+<section id="skills">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="kicker">
+                    03 / SKILLS
+                </div>
+
+                <h2>
+                    What I work with.
+                </h2>
+
+            </div>
+
+            <p>
+
+                AI and LLM engineering are my primary focus,
+                supported by software, data and development skills.
+
+            </p>
+
+        </div>
+
+
+        <div class="glass card reveal">
+
+
+            <div class="skills">
+
+
+                <div class="skills-label">
+
+                    AI / ML / LLM — PRIMARY FOCUS
+
+                </div>
+
+
+                <span class="skill ai">
+                    Generative AI
+                </span>
+
+                <span class="skill ai">
+                    LLM Applications
+                </span>
+
+                <span class="skill ai">
+                    RAG
+                </span>
+
+                <span class="skill ai">
+                    LangChain
+                </span>
+
+                <span class="skill ai">
+                    Mistral AI
+                </span>
+
+                <span class="skill ai">
+                    OpenAI API
+                </span>
+
+                <span class="skill ai">
+                    Hugging Face
+                </span>
+
+                <span class="skill ai">
+                    Prompt Engineering
+                </span>
+
+                <span class="skill ai">
+                    Fine-tuning
+                </span>
+
+                <span class="skill ai">
+                    Python
+                </span>
+
+                <span class="skill ai">
+                    Machine Learning
+                </span>
+
+                <span class="skill ai">
+                    AI Agents
+                </span>
+
+
+                <div class="skills-label secondary-label">
+
+                    SOFTWARE / DATA / DEVELOPMENT — SECONDARY
+
+                </div>
+
+
+                <span class="skill secondary">
+                    C
+                </span>
+
+                <span class="skill secondary">
+                    C++
+                </span>
+
+                <span class="skill secondary">
+                    Java
+                </span>
+
+                <span class="skill secondary">
+                    SQL
+                </span>
+
+                <span class="skill secondary">
+                    ReactJS
+                </span>
+
+                <span class="skill secondary">
+                    Node.js
+                </span>
+
+                <span class="skill secondary">
+                    MongoDB
+                </span>
+
+                <span class="skill secondary">
+                    MySQL
+                </span>
+
+                <span class="skill secondary">
+                    REST APIs
+                </span>
+
+                <span class="skill secondary">
+                    Postman
+                </span>
+
+                <span class="skill secondary">
+                    Git
+                </span>
+
+                <span class="skill secondary">
+                    Jira
+                </span>
+
+                <span class="skill secondary">
+                    Data Structures
+                </span>
+
+                <span class="skill secondary">
+                    Power BI
+                </span>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECTS
+========================================================= -->
+
+<section id="projects">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="kicker">
+                    04 / PROJECTS
+                </div>
+
+                <h2>
+                    Things I've built.
+                </h2>
+
+            </div>
+
+            <p>
+
+                Projects showing my progression
+                from software development to AI
+                and LLM engineering.
+
+            </p>
+
+        </div>
+
+
+        <div class="projects">
+
+
+            <!-- PROJECT 1 -->
+
+            <article class="glass project reveal">
+
+                <div class="project-img">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=1200&q=90"
+                        alt="AI application"
+                    >
+
+                </div>
+
+                <div class="project-body">
+
+                    <h3>
+                        AI Chatbot Platform
+                    </h3>
+
+                    <p>
+
+                        LLM-powered conversational chatbot
+                        using LangChain, Mistral AI,
+                        prompt engineering and Streamlit.
+
+                    </p>
+
+                    <div class="tags">
+
+                        <span>LangChain</span>
+                        <span>Mistral AI</span>
+                        <span>Streamlit</span>
+                        <span>LLM</span>
+
+                    </div>
+
+                    <a
+                        class="btn"
+                        href="https://github.com/pratyushKumar45"
+                        target="_blank"
+                    >
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 2 -->
+
+            <article class="glass project reveal">
+
+                <div class="project-img">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=90"
+                        alt="AI tutor"
+                    >
+
+                </div>
+
+                <div class="project-body">
+
+                    <h3>
+                        DSA Instructor Chatbot
+                    </h3>
+
+                    <p>
+
+                        AI tutoring chatbot designed to
+                        explain DSA concepts and programming
+                        questions step-by-step.
+
+                    </p>
+
+                    <div class="tags">
+
+                        <span>OpenAI</span>
+                        <span>LLM</span>
+                        <span>Python</span>
+                        <span>DSA</span>
+
+                    </div>
+
+                    <a
+                        class="btn"
+                        href="https://github.com/pratyushKumar45"
+                        target="_blank"
+                    >
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 3 -->
+
+            <article class="glass project reveal">
+
+                <div class="project-img">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=90"
+                        alt="Password creator"
+                    >
+
+                </div>
+
+                <div class="project-body">
+
+                    <h3>
+                        Secure Password Creator
+                    </h3>
+
+                    <p>
+
+                        Password generation application
+                        designed around strong and
+                        customizable passwords.
+
+                    </p>
+
+                    <div class="tags">
+
+                        <span>Python</span>
+                        <span>Security</span>
+                        <span>Automation</span>
+
+                    </div>
+
+                    <a
+                        class="btn"
+                        href="https://github.com/pratyushKumar45"
+                        target="_blank"
+                    >
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 4 -->
+
+            <article class="glass project reveal">
+
+                <div class="project-img">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=90"
+                        alt="Bus reservation system"
+                    >
+
+                </div>
+
+                <div class="project-body">
+
+                    <h3>
+                        Bus Reservation System
+                    </h3>
+
+                    <p>
+
+                        C-based reservation application
+                        covering passenger records,
+                        seat availability and booking workflows.
+
+                    </p>
+
+                    <div class="tags">
+
+                        <span>C</span>
+                        <span>Data Structures</span>
+                        <span>Reservation</span>
+
+                    </div>
+
+                    <a
+                        class="btn"
+                        href="https://github.com/pratyushKumar45"
+                        target="_blank"
+                    >
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 5 -->
+
+            <article class="glass project reveal">
+
+                <div class="project-img">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=90"
+                        alt="Interview preparation platform"
+                    >
+
+                </div>
+
+                <div class="project-body">
+
+                    <h3>
+                        Interview Prep Platform
+                    </h3>
+
+                    <p>
+
+                        Interactive technical and HR interview
+                        preparation platform with responsive
+                        UI and reusable components.
+
+                    </p>
+
+                    <div class="tags">
+
+                        <span>ReactJS</span>
+                        <span>APIs</span>
+                        <span>UI</span>
+
+                    </div>
+
+                    <a
+                        class="btn"
+                        href="https://github.com/pratyushKumar45"
+                        target="_blank"
+                    >
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 6 -->
+
+            <article class="glass project reveal">
+
+                <div class="project-img">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=90"
+                        alt="Expense management"
+                    >
+
+                </div>
+
+                <div class="project-body">
+
+                    <h3>
+                        Flipo — Expense Management
+                    </h3>
+
+                    <p>
+
+                        Full-stack expense management
+                        application with authentication,
+                        REST APIs and expense splitting.
+
+                    </p>
+
+                    <div class="tags">
+
+                        <span>JWT</span>
+                        <span>REST API</span>
+                        <span>MongoDB</span>
+
+                    </div>
+
+                    <a
+                        class="btn"
+                        href="https://github.com/pratyushKumar45"
+                        target="_blank"
+                    >
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     EXPERIENCE
+========================================================= -->
+
+<section id="experience">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="kicker">
+                    05 / EXPERIENCE
+                </div>
+
+                <h2>
+                    My journey.
+                </h2>
+
+            </div>
+
+            <p>
+
+                Experience and learning that shaped
+                my engineering direction.
+
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="item reveal">
+
+                <h3>
+                    Generative AI & LLM Engineering
+                </h3>
+
+                <div class="date">
+                    CURRENT DIRECTION
+                </div>
+
+                <p>
+
+                    Focused on prompt engineering,
+                    RAG, LLM applications, LangChain,
+                    Mistral AI, Hugging Face,
+                    AI agents and practical
+                    Generative AI systems.
+
+                </p>
+
+            </div>
+
+
+            <div class="item reveal">
+
+                <h3>
+                    Software & Web Development
+                </h3>
+
+                <div class="date">
+                    DEVELOPMENT EXPERIENCE
+                </div>
+
+                <p>
+
+                    Built multiple software and web
+                    development projects using programming,
+                    frontend technologies, databases,
+                    APIs and development tools.
+
+                </p>
+
+            </div>
+
+
+            <div class="item reveal">
+
+                <h3>
+                    Continuous Learning
+                </h3>
+
+                <div class="date">
+                    ONGOING
+                </div>
+
+                <p>
+
+                    Continuously exploring AI engineering,
+                    Machine Learning, LLM architectures,
+                    RAG systems, automation and
+                    modern developer tools.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     BEYOND CODE
+========================================================= -->
+
+<section>
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="kicker">
+                    06 / BEYOND CODE
+                </div>
+
+                <h2>
+                    Speed. Systems. Curiosity.
+                </h2>
+
+            </div>
+
+            <p>
+
+                A little personality beyond
+                the technical stack.
+
+            </p>
+
+        </div>
+
+
+        <div class="machine-grid">
+
+
+            <!-- RACING CAR -->
+
+            <div class="glass machine reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1400&q=90"
+                    alt="Racing car"
+                >
+
+                <div class="machine-content">
+
+                    <h3>
+                        Performance mindset.
+                    </h3>
+
+                    <p>
+                        Fast feedback loops.
+                        Clean systems.
+                        Constant iteration.
+                    </p>
+
+                    <span class="click-hint">
+                        PERFORMANCE
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOTORCYCLE -->
+
+            <div
+                class="glass machine reveal"
+                id="futureProjectTrigger"
+                role="button"
+                tabindex="0"
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1400&q=90"
+                    alt="Motorcycle"
+                >
+
+                <div class="machine-content">
+
+                    <h3>
+                        Built to explore.
+                    </h3>
+
+                    <p>
+                        Technology, machines and ideas
+                        that keep moving forward.
+                    </p>
+
+                    <span class="click-hint">
+                        CLICK FOR FUTURE PROJECTS ↗
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FUTURE PROJECT MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="futureProjectModal"
+>
+
+    <div class="modal-box">
+
+
+        <button
+            class="close-modal"
+            id="closeModal"
+            aria-label="Close"
+        >
+            ×
+        </button>
+
+
+        <div class="modal-title">
+
+            <div class="kicker">
+                FUTURE PROJECT LAB
+            </div>
+
+            <h2>
+                Ideas I want to build.
+            </h2>
+
+            <p>
+
+                These are AI-focused products I want
+                to explore and build in the future,
+                combining Generative AI, automation,
+                agents and real-world software.
+
+            </p>
+
+        </div>
+
+
+        <div class="future-projects">
+
+
+            <!-- FUTURE 1 -->
+
+            <div class="future-card">
+
+                <div class="future-status">
+                    PLANNED
+                </div>
+
+                <div class="future-number">
+                    01 / AI AGENT
+                </div>
+
+                <h3>
+                    AI Job Hunter Agent
+                </h3>
+
+                <p>
+
+                    An intelligent job-search agent that
+                    discovers relevant AI/ML opportunities,
+                    analyzes job descriptions, scores matching
+                    roles and assists with personalized applications.
+
+                </p>
+
+                <div class="future-tags">
+
+                    <span>Python</span>
+                    <span>LangChain</span>
+                    <span>LLM</span>
+                    <span>RAG</span>
+                    <span>Automation</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FUTURE 2 -->
+
+            <div class="future-card">
+
+                <div class="future-status">
+                    PLANNED
+                </div>
+
+                <div class="future-number">
+                    02 / CODING AGENT
+                </div>
+
+                <h3>
+                    Personal AI Coding Agent
+                </h3>
+
+                <p>
+
+                    An AI development assistant that can
+                    understand a codebase, identify bugs,
+                    explain errors, suggest fixes and
+                    generate development files.
+
+                </p>
+
+                <div class="future-tags">
+
+                    <span>Python</span>
+                    <span>LLM</span>
+                    <span>Git</span>
+                    <span>Code Analysis</span>
+                    <span>AI Agent</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FUTURE 3 -->
+
+            <div class="future-card">
+
+                <div class="future-status">
+                    PLANNED
+                </div>
+
+                <div class="future-number">
+                    03 / INTERVIEW AI
+                </div>
+
+                <h3>
+                    AI Interview Simulator
+                </h3>
+
+                <p>
+
+                    An AI interviewer that conducts
+                    technical and HR interviews,
+                    asks adaptive questions, evaluates
+                    answers and provides personalized feedback.
+
+                </p>
+
+                <div class="future-tags">
+
+                    <span>Generative AI</span>
+                    <span>Voice AI</span>
+                    <span>LLM</span>
+                    <span>Evaluation</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FUTURE 4 -->
+
+            <div class="future-card">
+
+                <div class="future-status">
+                    PLANNED
+                </div>
+
+                <div class="future-number">
+                    04 / MULTI-AGENT
+                </div>
+
+                <h3>
+                    Multi-Agent Research Assistant
+                </h3>
+
+                <p>
+
+                    Multiple specialized AI agents work
+                    together: one researches, another verifies,
+                    another summarizes and another creates
+                    the final report.
+
+                </p>
+
+                <div class="future-tags">
+
+                    <span>Multi-Agent</span>
+                    <span>LangChain</span>
+                    <span>RAG</span>
+                    <span>Research</span>
+                    <span>LLM</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FUTURE 5 -->
+
+            <div class="future-card">
+
+                <div class="future-status">
+                    PLANNED
+                </div>
+
+                <div class="future-number">
+                    05 / CAREER AI
+                </div>
+
+                <h3>
+                    AI Career Copilot
+                </h3>
+
+                <p>
+
+                    An AI career assistant that analyzes
+                    resumes and skills, identifies skill gaps,
+                    recommends projects and creates personalized
+                    learning and interview roadmaps.
+
+                </p>
+
+                <div class="future-tags">
+
+                    <span>RAG</span>
+                    <span>Resume AI</span>
+                    <span>LLM</span>
+                    <span>Recommendation</span>
+                    <span>Agents</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FUTURE 6 -->
+
+            <div class="future-card">
+
+                <div class="future-status">
+                    EXPLORING
+                </div>
+
+                <div class="future-number">
+                    06 / PERSONAL AI
+                </div>
+
+                <h3>
+                    Personal Knowledge Brain
+                </h3>
+
+                <p>
+
+                    A private RAG-powered knowledge system
+                    that stores notes, documents, projects
+                    and learning material and lets an AI
+                    assistant answer questions using that knowledge.
+
+                </p>
+
+                <div class="future-tags">
+
+                    <span>RAG</span>
+                    <span>ChromaDB</span>
+                    <span>Embeddings</span>
+                    <span>LangChain</span>
+                    <span>Mistral</span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="future-footer">
+
+            06 concepts · AI-first · Build → Test → Improve
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+
+        <div class="glass contact reveal">
+
+            <div class="kicker">
+                07 / CONTACT
+            </div>
+
+            <h2>
+                Let's build something intelligent.
+            </h2>
+
+            <p>
+
+                Open to AI Engineer,
+                Generative AI, LLM and
+                related technology opportunities.
+
+            </p>
+
+
+            <div class="actions">
+
+
+                <!-- EMAIL -->
+
+                <a
+                    class="btn primary"
+                    href="mailto:dpratyush657@gmail.com"
+                >
+                    ✉ Email Me
+                </a>
+
+
+                <!-- PHONE -->
+
+                <a
+                    class="btn"
+                    href="tel:+919044382093"
+                >
+                    ☎ +91 90443 82093
+                </a>
+
+
+                <!-- RESUME -->
+
+                <a
+                    class="btn"
+                    href="./resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    📄 View Resume
+                </a>
+
+
+                <!-- GITHUB -->
+
+                <a
+                    class="btn"
+                    href="https://github.com/pratyushKumar45"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub ↗
+                </a>
+
+
+                <!-- LINKEDIN -->
+
+                <a
+                    class="btn"
+                    href="https://www.linkedin.com/in/pratyush-kumar-dwivedi-b88610237/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    LinkedIn ↗
+                </a>
+
+
+            </div>
+
+
+            <div class="quick-contact">
+
+                <a href="tel:+919044382093">
+
+                    ☎
+
+                    <span>
+                        +91 90443 82093
+                    </span>
+
+                </a>
+
+
+                <a href="mailto:dpratyush657@gmail.com">
+
+                    ✉
+
+                    <span>
+                        dpratyush657@gmail.com
+                    </span>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container footer">
+
+        <span>
+            © 2026 Pratyush Kumar Dwivedi
+        </span>
+
+        <span>
+            AI Engineer · Generative AI · LLM
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+
+const observer =
+    new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.1
+        }
+
+    );
+
+
+revealElements.forEach(function(element) {
+
+    observer.observe(element);
+
+});
+
+
+/* =========================
+   FUTURE PROJECT MODAL
+========================= */
+
+const futureTrigger =
+    document.getElementById(
+        "futureProjectTrigger"
+    );
+
+
+const futureModal =
+    document.getElementById(
+        "futureProjectModal"
+    );
+
+
+const closeModal =
+    document.getElementById(
+        "closeModal"
+    );
+
+
+/* OPEN MODAL */
+
+function openFutureProjects() {
+
+    futureModal.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+/* CLOSE MODAL */
+
+function closeFutureProjects() {
+
+    futureModal.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* CLICK MOTORCYCLE */
+
+futureTrigger.addEventListener(
+    "click",
+    openFutureProjects
+);
+
+
+/* KEYBOARD */
+
+futureTrigger.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter" ||
+            event.key === " "
+        ) {
+
+            event.preventDefault();
+
+            openFutureProjects();
+
+        }
+
+    }
+);
+
+
+/* CLOSE BUTTON */
+
+closeModal.addEventListener(
+    "click",
+    closeFutureProjects
+);
+
+
+/* CLICK OUTSIDE */
+
+futureModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target === futureModal
+        ) {
+
+            closeFutureProjects();
+
+        }
+
+    }
+);
+
+
+/* ESCAPE */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeFutureProjects();
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
